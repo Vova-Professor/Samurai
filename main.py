@@ -5,6 +5,10 @@ from sql import init_db
 from handlers.admin import router as admin_commands
 from handlers.check import router as check
 from handlers.regular import router as regular
+from handlers.config import router as config
+from dotenv import load_dotenv
+
+load_dotenv()
 
 TOKEN = os.getenv('BOT_TOKEN')
 
@@ -17,7 +21,8 @@ async def main():
     dp.include_routers(
         check,
         admin_commands,
-        regular
+        regular,
+        config
     )
     await init_db()
     await dp.start_polling(bot)

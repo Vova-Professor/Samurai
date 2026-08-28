@@ -1,4 +1,7 @@
 # SAMURAI
+
+Current version: 1.1
+
 Open-source, highly configurable Telegram bot.
 
 ## What's new?
