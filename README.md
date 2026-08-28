@@ -5,18 +5,21 @@ Current version: 1.1
 Open-source, highly configurable Telegram bot.
 
 ## What's new?
-- Added new commands:
-    - /tsuiho (@username) - kicks a user from the chat. You can kick a user replying to their message or just typing their username after.
+- Fixed Bugs, and weird API behavior.
+- Added a new command
 
-    - /shisai (@username) - bans a user from the chat. You can either ban a user replying to their message or just typing their username after.
+## Command List
+- /tsuiho (@username) - kicks a user from the chat. You can kick a user replying to their message or just typing their username after.
 
-    - /pardon (@username) - unbans a user from chat.
+- /shisai (@username) - bans a user from the chat. You can either ban a user replying to their message or just typing their username after.
 
-    - /hirakiri - the bot leaves the group...
+- /pardon (@username) - unbans a user from chat.
 
-    - /help - sends a list of commands.
+- /hirakiri - the bot leaves the group...
 
-- Added a link check, so if someone (non-admin) sends a link it will be removed and the user will be warned.
+- /config - configure bot behaviour. For now it's a "blueprint" for future work.
+
+- /help - sends a list of commands.
 
 ## TODO
 1. Make it truly configurable.
