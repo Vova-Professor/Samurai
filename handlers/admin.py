@@ -23,8 +23,8 @@ async def kick(message: Message, command: CommandObject):
             await message.answer("侍 Can't find a peasant... Maybe you should try to reply on target message.")
             return
     elif message.reply_to_message:
-        target_username = message.reply_to_message.from_user.username
-        target_id = message.reply_to_message.from_user
+        target_username = message.reply_to_message.from_user.username or str(message.reply_to_message.from_user.id)
+        target_id = message.reply_to_message.from_user.id
     else:
         await message.answer("Oh probably you mean /tsuiho, sir.\nUsage:\nAnswer to target user message and type /tsuiho.\nType /tsuiho @username")
         return
@@ -53,7 +53,7 @@ async def ban(message: Message, command: CommandObject):
             return
     elif message.reply_to_message:
         target_id = message.reply_to_message.from_user.id
-        target_username = message.reply_to_message.from_user.username
+        target_username = message.reply_to_message.from_user.username or str(message.reply_to_message.from_user.id)
     else:
         await message.answer("Oh probably you mean /shisai, sir.\nUsage:\nAnswer to target user message and type /shisai.\nType /shisai @username")
         return
@@ -99,5 +99,5 @@ async def pardon(message: Message, command: CommandObject):
         await message.answer("侍 No traitor detected")
         return
 
-    await message.unban_chat_member(message.chat.id, user_id, only_if_banned=True)
+    await message.chat.unban(user_id=user_id, only_if_banned=True)
     await message.answer("The Sovereign hath pardoned the peasant!!")
